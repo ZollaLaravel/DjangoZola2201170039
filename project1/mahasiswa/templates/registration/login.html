@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign In — Manajemen Mahasiswa</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root{--bg1:#0f172a;--bg2:#1e293b;--accent:#4f46e5}
+        body{min-height:100vh;background:linear-gradient(135deg,var(--bg1),var(--bg2));display:flex;align-items:center;justify-content:center;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial}
+        .auth-card{width:100%;max-width:520px;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(2,6,23,.6)}
+        .auth-left{background:linear-gradient(180deg,rgba(79,70,229,.95),rgba(59,130,246,.9));color:#fff;padding:2.25rem}
+        .brand{display:flex;align-items:center;gap:.75rem;font-weight:700;font-size:1.25rem}
+        .brand .logo{width:44px;height:44px;border-radius:8px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center}
+        .auth-right{background:#fff;padding:2.25rem}
+        .form-label{font-weight:600;color:#0b1220}
+        .form-control{border-radius:10px;padding:.75rem 1rem;border:1px solid #e6eef8}
+        .btn-primary{background:linear-gradient(90deg,var(--accent),#06b6d4);border:none;border-radius:10px;padding:.6rem 1.1rem}
+        .muted{color:#6b7280}
+        .error-box{background:#ffefef;border:1px solid #ffd7d7;color:#9b1c1c;padding:.6rem .9rem;border-radius:8px}
+        @media (max-width:767px){.d-flex.auth-layout{flex-direction:column}.auth-left{order:2}}
+    </style>
+</head>
+<body>
+    <div class="card auth-card auth-layout d-flex">
+        <div class="auth-left d-none d-md-block">
+            <div class="brand mb-4">
+                <div class="logo"><i class="bi bi-people-fill" style="font-size:1.25rem;color:#fff"></i></div>
+                Manajemen Mahasiswa
+            </div>
+            <h4 style="margin-top:8px">Selamat Datang</h4>
+            <p class="muted" style="margin-top:0.5rem;line-height:1.5">Masuk untuk mengelola data mahasiswa. Sistem ini membutuhkan otentikasi untuk akses form dan operasi CRUD.</p>
+            <div style="margin-top:1.25rem;font-size:.9rem" class="muted">
+                <div><i class="bi bi-shield-lock-fill"></i> Terjamin &amp; Aman</div>
+            </div>
+        </div>
+
+        <div class="auth-right">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h5 class="mb-0">Sign in to your account</h5>
+                    <small class="muted">Masukkan username dan password Anda</small>
+                </div>
+                <a href="/admin/login/" class="muted small">Admin?</a>
+            </div>
+
+            {% if form.errors %}
+            <div class="error-box mb-3"><i class="bi bi-exclamation-triangle-fill"></i> Username atau password salah.</div>
+            {% endif %}
+
+            <form method="post" action="{% url 'login' %}" novalidate>
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="id_username" class="form-label">Username</label>
+                    <input id="id_username" name="username" type="text" class="form-control" value="{{ request.POST.username|default:'' }}" autocomplete="username" required autofocus>
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_password" class="form-label">Password</label>
+                    <input id="id_password" name="password" type="password" class="form-control" autocomplete="current-password" required>
+                </div>
+
+                {% if next %}
+                <input type="hidden" name="next" value="{{ next }}">
+                {% endif %}
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="" id="remember">
+                        <label class="form-check-label muted" for="remember">Remember me</label>
+                    </div>
+                    <a href="#" class="small muted">Forgot password?</a>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary">Sign in</button>
+                </div>
+            </form>
+
+            <div class="text-center muted small mt-3">Belum punya akun? Hubungi administrator.</div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
